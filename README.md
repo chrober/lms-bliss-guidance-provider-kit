@@ -129,6 +129,12 @@ current releases.
 
 ### Testing and packaging
 
+Run `tests/scaffold_contract.t` to check the example descriptor and factory.
+To additionally check the scaffold against a host checkout, set
+`BLISS_GUIDANCE_HOST_ROOT` to that checkout and run `tests/host_integration.t`.
+This verifies discovery and configuration, not native execution or scoring;
+the scaffold's executable path is a placeholder.
+
 Copy the template, replace its example IDs, and retain its separate provider
 settings page. Start from
 `fixtures/provider-descriptor-v1-all-controls.json`. Add a provider contract
