@@ -23,6 +23,10 @@ $INC{'Plugins/LyrionProvider/Provider.pm'} = __FILE__;
 require "$root/templates/LyrionProvider/Plugin.pm";
 require Plugins::BlissGuidance::Discovery;
 
+# Simulate an author having configured a working backend; the template is
+# intentionally unavailable until its placeholder backend is replaced.
+no warnings qw(redefine once);
+local *Plugins::LyrionProvider::Provider::status = sub { return { available => 1, reason => '' } };
 my $discovery = Plugins::BlissGuidance::Discovery::discover();
 is(scalar @{$discovery->{providers}}, 1, 'host discovers the scaffold provider');
 my $provider = $discovery->{providers}->[0];

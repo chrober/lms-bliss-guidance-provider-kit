@@ -40,7 +40,8 @@ sub defaults {
 }
 
 sub status {
-    return { available => 1, reason => '' };
+    # Replace this with actual backend checks when implementing the provider.
+    return { available => 0, reason => 'Configure the example provider backend first' };
 }
 
 sub native_spi_config {

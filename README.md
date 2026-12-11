@@ -134,6 +134,8 @@ To additionally check the scaffold against a host checkout, set
 `BLISS_GUIDANCE_HOST_ROOT` to that checkout and run `tests/host_integration.t`.
 This verifies discovery and configuration, not native execution or scoring;
 the scaffold's executable path is a placeholder.
+The scaffold reports itself unavailable until an author replaces that path
+and implements a real backend availability check.
 
 Copy the template, replace its example IDs, and retain its separate provider
 settings page. Start from
