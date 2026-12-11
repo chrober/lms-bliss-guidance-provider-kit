@@ -21,6 +21,25 @@ is($controls{strategy}->{type}, 'enum', 'enum setting is described without marku
 is($controls{strength}->{render_as}, 'slider', 'slider widget is descriptor-owned');
 is($controls{horizon_days}->{render_as}, 'number', 'number widget is descriptor-owned');
 ok(!exists $controls{strength}->{html}, 'descriptor never contains raw markup');
+is($descriptor->{native_spi}->{spi_version}, 3, 'fixture declares native SPI v3');
+is($descriptor->{native_spi}->{protocol}, 'bliss-guidance-jsonl-v3', 'fixture names the v3 protocol');
+is($controls{strength}->{guidance_channel}, 'example_signal', 'host can bind the strength control to its channel');
+
+{
+    package Slim::Plugin::Base;
+    sub initPlugin { return }
+    $INC{'Slim/Plugin/Base.pm'} = __FILE__;
+}
+require "$root/templates/LyrionProvider/Provider.pm";
+$INC{'Plugins/LyrionProvider/Provider.pm'} = __FILE__;
+require "$root/templates/LyrionProvider/Plugin.pm";
+my $scaffold_descriptor = Plugins::LyrionProvider::Plugin->guidance_provider_descriptor_v1();
+is($scaffold_descriptor->{native_spi}->{spi_version}, 3, 'scaffold advertises the same v3 protocol');
+my $config = eval { Plugins::LyrionProvider::Plugin->guidance_provider_native_spi_config_v1({horizon_days=>42, strength=>70}, {}) };
+ok(!$@, 'the native factory accepts the host method-call convention') or diag($@);
+is($config->{spi_version}, 3, 'native configuration identifies v3');
+is($config->{options}->{horizon_days}, 42, 'factory receives directly resolved host settings');
+ok(!exists $config->{selected_channels}, 'provider does not determine host channel choices');
 
 for my $relative (
     'templates/LyrionProvider/Plugin.pm',

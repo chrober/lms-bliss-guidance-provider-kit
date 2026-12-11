@@ -2,7 +2,7 @@
 
 This repository is the starting point for independently installable Lyrion
 guidance providers. A provider supplies bounded secondary evidence to a host's
-existing Bliss-qualified candidate pool; it never admits a track or bypasses a
+existing host-admitted candidate pool; it never admits a track or bypasses a
 host's repeat and quality constraints.
 
 Use the kit for configuration-only Perl providers, language-neutral JSONL
@@ -19,11 +19,13 @@ provider shape: descriptor, defaults, status, provider-owned settings page,
 host overrides, trusted native SPI configuration, and read-only local data
 access.
 
-The released Last.fm example is
-[`lms-guidance-lastfm`](https://github.com/chrober/lms-guidance-lastfm). Its
-working path is LastMix/artifact-backed; the provider-owned API Key control is
-scaffolding for a future direct-acquisition implementation and is currently
-neutral in native scoring.
+Another example is
+[`lms-guidance-lastfm`](https://github.com/chrober/lms-guidance-lastfm); its
+repository documents its available sources and requirements.
+
+This branch prepares the kit for SPI v3. The v3 migration is in progress:
+use it with matching v3-capable hosts and native providers, not as a claim that
+all released hosts and providers have already migrated.
 
 ## Provider anatomy
 
@@ -36,7 +38,7 @@ flowchart TB
     Shared["Guidance host library\nCanonical renderer and policy"]
     Perl["Optional Perl-only provider logic"]
     Native["Optional native provider executable"]
-    Spi["bliss-guidance-jsonl-v2"]
+    Spi["bliss-guidance-jsonl-v3"]
 
     Settings --> Config
     Config --> Plugin
@@ -67,12 +69,17 @@ sequenceDiagram
     U->>H: Enable provider and save host overrides
     H->>P: Request trusted native configuration
     P-->>H: Program, resolved options, trusted resources, artifacts
-    H->>N: Prepare request
+    H->>N: Describe supported policies and scopes
+    N-->>H: Manifest with provider channels and requirements
+    H->>H: Negotiate host-owned channel policies
+    H->>N: Prepare with selected channels, anchors and resources
     N->>R: Read needed local or prepared data
     R-->>N: Evidence data
     N-->>H: Prepared acknowledgement
     H->>N: Score host-admitted candidates
     N-->>H: Bounded signals, rationale, and diagnostics
+    H->>N: Close session
+    N-->>H: Closed acknowledgement
 ```
 
 The effective value order is: per-job override, host override, provider
@@ -104,11 +111,21 @@ number field. Do not build custom host markup for a provider.
 
 ### Native execution
 
-Use the `bliss-guidance-jsonl-v2` contract for an executable provider. Trusted
-host code supplies the program, artifacts, resources, and resolved options.
-Never accept executable paths, database paths, or network destinations from
+Implement the under-development [`bliss-guidance-jsonl-v3` contract](https://github.com/chrober/bliss-playlist-guidance-spi/blob/feature/guidance-spi-v3/SPI_V3.md)
+for a v3 executable provider. The Lyrion discovery descriptor remains version
+1; its `native_spi` declares version 3 and the v3 protocol. The native factory
+receives the resolved settings hash and trusted context separately. Its result
+declares `spi_version => 3`; it does not select channels or set their weights.
+The host derives its choices from the resolved controls and negotiates them
+with the native manifest.
+
+Trusted host code supplies the program, artifacts, resources and options.
+Never accept executable paths, database paths or network destinations from
 settings form values. Native providers return structured signals and
-rationales; hosts localize logs and user-visible explanations.
+diagnostics; hosts decide how to render explanations. Structured v3
+explanation propagation and fully generic host selection are still under
+development, so the scaffold is not a guarantee of interoperability with
+current releases.
 
 ### Testing and packaging
 

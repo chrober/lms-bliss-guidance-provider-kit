@@ -33,6 +33,7 @@
       "step": 1,
       "factory_default": 25,
       "host_overridable": 1,
+      "guidance_channel": "example_signal",
       "label": "Example influence",
       "help": "The default secondary influence for enabled hosts."
     },
@@ -51,8 +52,8 @@
   ],
   "native_spi": {
     "provider_id": "example-guidance-native",
-    "spi_version": 2,
-    "protocol": "bliss-guidance-jsonl-v2",
+    "spi_version": 3,
+    "protocol": "bliss-guidance-jsonl-v3",
     "channels": { "example_signal": "example_signal" },
     "artifact_kinds": [],
     "resource_kinds": []

@@ -27,8 +27,8 @@ sub descriptor {
             },
         ],
         native_spi => {
-            provider_id => 'example-guidance-native', spi_version => 2,
-            protocol => 'bliss-guidance-jsonl-v2',
+            provider_id => 'example-guidance-native', spi_version => 3,
+            protocol => 'bliss-guidance-jsonl-v3',
             channels => { example_signal => 'example_signal' },
             artifact_kinds => [], resource_kinds => [],
         },
@@ -47,9 +47,10 @@ sub native_spi_config {
     my ($resolved_policy, $trusted_context) = @_;
     return {
         id => 'example-guidance-native',
+        spi_version => 3,
         program => '/trusted/plugin/path/example-guidance',
         options => {
-            horizon_days => $resolved_policy->{effective}->{horizon_days},
+            horizon_days => $resolved_policy->{horizon_days},
         },
         artifacts => [], resources => [], timeout_ms => 500,
     };
