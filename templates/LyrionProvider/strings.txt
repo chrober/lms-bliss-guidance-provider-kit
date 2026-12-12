@@ -1,0 +1,7 @@
+EXAMPLE_GUIDANCE_SIGNAL
+	EN	Example signal
+	DE	Beispielsignal
+
+EXAMPLE_GUIDANCE_OBSERVED
+	EN	Observed value: %{value}
+	DE	Beobachteter Wert: %{value}

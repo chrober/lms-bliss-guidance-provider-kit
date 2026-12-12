@@ -12,6 +12,10 @@ sub descriptor {
         capabilities => ['example_signal'],
         scopes => ['global_candidate'],
         settings_schema_version => 1,
+        presentation => {
+            channel_labels => { example_signal => 'EXAMPLE_GUIDANCE_SIGNAL' },
+            explanations => { 'example.observed' => 'EXAMPLE_GUIDANCE_OBSERVED' },
+        },
         controls => [
             {
                 key => 'strength', type => 'integer', render_as => 'slider',

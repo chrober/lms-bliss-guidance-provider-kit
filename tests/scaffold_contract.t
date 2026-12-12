@@ -35,6 +35,10 @@ $INC{'Plugins/LyrionProvider/Provider.pm'} = __FILE__;
 require "$root/templates/LyrionProvider/Plugin.pm";
 my $scaffold_descriptor = Plugins::LyrionProvider::Plugin->guidance_provider_descriptor_v1();
 is($scaffold_descriptor->{native_spi}->{spi_version}, 3, 'scaffold advertises the same v3 protocol');
+is($scaffold_descriptor->{presentation}{channel_labels}{example_signal}, 'EXAMPLE_GUIDANCE_SIGNAL',
+    'scaffold declares a provider-owned channel label');
+is($scaffold_descriptor->{presentation}{explanations}{'example.observed'}, 'EXAMPLE_GUIDANCE_OBSERVED',
+    'scaffold declares a provider-owned explanation');
 my $scaffold_status = Plugins::LyrionProvider::Plugin->guidance_provider_status_v1();
 ok(!$scaffold_status->{available}, 'unconfigured scaffold is not advertised as usable');
 like($scaffold_status->{reason}, qr/configur/i, 'unconfigured status explains what is needed');
@@ -48,6 +52,7 @@ for my $relative (
     'templates/LyrionProvider/Plugin.pm',
     'templates/LyrionProvider/Provider.pm',
     'templates/LyrionProvider/Settings.pm',
+    'templates/LyrionProvider/strings.txt',
     'templates/LyrionProvider/HTML/EN/plugins/LyrionProvider/settings/provider.html',
 ) {
     ok(-f "$root/$relative", "template exists: $relative");
