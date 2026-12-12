@@ -127,6 +127,26 @@ explanation propagation and fully generic host selection are still under
 development, so the scaffold is not a guarantee of interoperability with
 current releases.
 
+For host-localized reporting, a provider may add `presentation` to its Lyrion
+descriptor. `channel_labels` maps declared native channel IDs to provider
+string tokens; `explanations` maps native v3 `message_key` values to string
+tokens. Tokens are uppercase letters, digits and underscores. A translated
+explanation can use named `%{parameter}` placeholders for scalar v3
+parameters. For example:
+
+```perl
+presentation => {
+    channel_labels => { personal_rating => 'EXAMPLE_RATING_LABEL' },
+    explanations => { 'rating.observed' => 'EXAMPLE_RATING_OBSERVED' },
+},
+```
+
+Declare the corresponding strings in the provider's `strings.txt`. Return
+structured keys and parameters from the native executable, not translated
+text or HTML. Hosts can display a safe fallback when a token or provider is
+unavailable; they must escape text for HTML. Avoid credentials and other
+sensitive data in explanation parameters.
+
 ### Testing and packaging
 
 Run `tests/scaffold_contract.t` to check the example descriptor and factory.
