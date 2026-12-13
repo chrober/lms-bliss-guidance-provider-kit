@@ -127,6 +127,25 @@ explanation propagation and fully generic host selection are still under
 development, so the scaffold is not a guarantee of interoperability with
 current releases.
 
+#### Immutable resources and leases
+
+For a v3 snapshot or generation-guarded resource, the trusted native factory
+returns the complete descriptors in `resources_v3`; do not put consistency
+metadata in legacy `resources` or provider options. The native provider must
+verify the declared generation and reject mismatches.
+
+A snapshot and its private artifacts must remain available until the native
+reader is confirmed reaped. The experimental Lab integration offers a trusted
+`register_resource_lease_v1` callback for a provider-owned durable lease. See
+the [shared host lease contract](https://github.com/chrober/lms-bliss-guidance-host/blob/feature/guidance-spi-v3/README.md#immutable-resource-leases-v3-development)
+for the exact registration and release rules. Check that the host offers this
+callback before relying on it; unsupported hosts must fail closed.
+
+This integration is still in development: not all hosts support these leases,
+and leases retained after an unconfirmed exit do not yet have automatic
+reconciliation. A timeout or lost response is not proof that the reader has
+exited.
+
 For host-localized reporting, a provider may add `presentation` to its Lyrion
 descriptor. `channel_labels` maps declared native channel IDs to provider
 string tokens; `explanations` maps native v3 `message_key` values to string
