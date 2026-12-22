@@ -127,6 +127,24 @@ explanation propagation and fully generic host selection are still under
 development, so the scaffold is not a guarantee of interoperability with
 current releases.
 
+#### Scoring interpretation (Lab v3 development)
+
+An integer control bound to a `guidance_channel` may declare these optional
+host-side scoring hints. The Lab v3 development branch uses them; support in
+other hosts and capability negotiation are not yet established.
+
+- `guidance_signal_interpretation`: `signed_score` (default), `positive_score`,
+  or `positive_presence` (a positive score becomes 1; other scores become 0).
+- `guidance_confidence_handling`: `multiply` (default) or `ignore`. The latter
+  deliberately excludes confidence from the host's weighting calculation.
+- `guidance_combination`: `bounded_sum` (default) or `independent` (multiply
+  independently calculated adjustments, which can produce a stronger effect).
+
+Declare non-default interpretations only when they reflect the provider's
+intended semantics. These hints do not select channels or set their weights;
+the host remains responsible for its selection policy. Do not rely on them
+with a host that has not explicitly implemented these semantics.
+
 #### Immutable resources and leases
 
 For a v3 snapshot or generation-guarded resource, the trusted native factory
