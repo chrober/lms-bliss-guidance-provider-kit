@@ -119,6 +119,13 @@ declares `spi_version => 3`; it does not select channels or set their weights.
 The host derives its choices from the resolved controls and negotiates them
 with the native manifest.
 
+For Lab's v3 development path, `native_spi.host_budget_ms` may declare a
+positive end-to-end budget hint in milliseconds, covering acquisition,
+preparation and scoring. Lab defaults to 2,000 ms and caps hints at 15,000 ms;
+the host retains authority over this limit. This hint is separate from the
+native factory's `timeout_ms` and does not guarantee a request will complete.
+Other hosts may apply their own limits; this is not a native JSONL field.
+
 Trusted host code supplies the program, artifacts, resources and options.
 Never accept executable paths, database paths or network destinations from
 settings form values. Native providers return structured signals and
