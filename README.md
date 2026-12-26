@@ -144,8 +144,12 @@ other hosts and capability negotiation are not yet established.
   or `positive_presence` (a positive score becomes 1; other scores become 0).
 - `guidance_confidence_handling`: `multiply` (default) or `ignore`. The latter
   deliberately excludes confidence from the host's weighting calculation.
-- `guidance_combination`: `bounded_sum` (default) or `independent` (multiply
-  independently calculated adjustments, which can produce a stronger effect).
+- `guidance_combination`: `bounded_sum` (default), `independent` (multiply
+  independently calculated adjustments), or `bounded_family`. A bounded family
+  uses the signal observation's `guidance_family_v1` identifier to normalize
+  selected weights within that candidate's family; separate families combine
+  independently. Signals without a valid family are not scored as family
+  members. Family identities are local to the provider.
 
 Declare non-default interpretations only when they reflect the provider's
 intended semantics. These hints do not select channels or set their weights;
