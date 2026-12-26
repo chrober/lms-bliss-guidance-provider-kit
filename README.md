@@ -166,6 +166,14 @@ the [shared host lease contract](https://github.com/chrober/lms-bliss-guidance-h
 for the exact registration and release rules. Check that the host offers this
 callback before relying on it; unsupported hosts must fail closed.
 
+An acquisition that creates its own artifact may return `artifact_lease_v1`
+with a durable guard and a release callback. Its native factory receives that
+lease as `provider_artifact_lease_v1` and registers it with the exact artifact
+and resource descriptors. Lab's development branch supports this handoff;
+other hosts must explicitly implement it before consuming these artifacts.
+Keep the artifact on disk after process exit until reader completion is
+confirmed. Neither the guard nor the callback is sent over the native SPI.
+
 This integration is still in development: not all hosts support these leases,
 and leases retained after an unconfirmed exit do not yet have automatic
 reconciliation. A timeout or lost response is not proof that the reader has
