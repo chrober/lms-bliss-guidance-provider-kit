@@ -190,6 +190,18 @@ other hosts must explicitly implement it before consuming these artifacts.
 Keep the artifact on disk after process exit until reader completion is
 confirmed. Neither the guard nor the callback is sent over the native SPI.
 
+A provider may register a freshness check through the host's trusted
+`register_freshness_lease_v1` callback. When its optional resource can safely be
+omitted, it may set `retry_without_optional_resource_v1` on that lease. Lab's
+development branch can then make one further factory call with
+`omit_optional_resource_v1` set in the trusted context. The provider must omit
+the optional resource and still produce a valid configuration; it must not
+weaken verification of resources it retains. This retry is not guaranteed: it
+requires remaining host time and proof that the previous reader was reaped or
+never started. An unconfirmed reader retains its lease and is not retried.
+Hosts are not required to support this local callback or retry hint; neither is
+part of the native JSONL protocol.
+
 This integration is still in development: not all hosts support these leases,
 and leases retained after an unconfirmed exit do not yet have automatic
 reconciliation. A timeout or lost response is not proof that the reader has
