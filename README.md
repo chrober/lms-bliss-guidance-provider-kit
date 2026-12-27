@@ -119,6 +119,15 @@ declares `spi_version => 3`; it does not select channels or set their weights.
 The host derives its choices from the resolved controls and negotiates them
 with the native manifest.
 
+A provider may expose `guidance_provider_process_environment_v1` for private
+launch-only values. Return an environment-variable map from trusted provider
+settings; do not put credentials in the descriptor, native options, request,
+artifacts, or diagnostic output. Lab and Better Call Bliss development paths
+isolate declared private values by provider when using a compatible native
+host. Better Call Bliss with an older optimizer omits those credentials rather
+than passing them to unrelated providers. Process-environment isolation is not
+an operating-system sandbox against other suitably privileged processes.
+
 For Lab's v3 development path, `native_spi.host_budget_ms` may declare a
 positive end-to-end budget hint in milliseconds, covering acquisition,
 preparation and scoring. Lab defaults to 2,000 ms and caps hints at 15,000 ms;
