@@ -125,6 +125,10 @@ preparation and scoring. Lab defaults to 2,000 ms and caps hints at 15,000 ms;
 the host retains authority over this limit. This hint is separate from the
 native factory's `timeout_ms` and does not guarantee a request will complete.
 Other hosts may apply their own limits; this is not a native JSONL field.
+For latency-sensitive hosts, `native_spi.realtime_score_deadline_ms` may also
+declare a positive native session budget. Lab passes it as the trusted
+`realtime_budget_ms` preparation hint and the native request deadline, capped
+by its host budget. Other hosts may ignore this real-time hint.
 
 Trusted host code supplies the program, artifacts, resources and options.
 Never accept executable paths, database paths or network destinations from
@@ -155,6 +159,14 @@ Declare non-default interpretations only when they reflect the provider's
 intended semantics. These hints do not select channels or set their weights;
 the host remains responsible for its selection policy. Do not rely on them
 with a host that has not explicitly implemented these semantics.
+
+For host loggers that support the optional `listening_history_logging`
+presentation, the provider maps standard observation roles to its own channel
+IDs and control keys, and maps its family IDs to the standard listening-history
+families. The underlying observations carry values such as play count or dates;
+the host retains control of formatting. This is presentation metadata, not an
+extra scoring pass. Hosts that do not support it can still report the generic
+channels and explanations.
 
 #### Immutable resources and leases
 
