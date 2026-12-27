@@ -177,6 +177,23 @@ the host retains control of formatting. This is presentation metadata, not an
 extra scoring pass. Hosts that do not support it can still report the generic
 channels and explanations.
 
+#### Trusted preparation context
+
+On the v3 branches the host supplies `job_id`, ordered `anchors` and
+`selected_channels` to the native factory. Use the supplied IDs as-is.
+The host resolves the policy before acquisition. A provider must not
+reselect candidates or send back its own channel selections.
+
+- Lab supplies the frozen DSTM pool in `candidates`, plus `candidate_tracks`
+  and `anchor_tracks` for local object access. Never serialize Track objects.
+- Better Call Bliss supplies `candidate_identity_artifact` (path and SHA-256)
+  instead of materializing the full library. Leave this host-owned file in
+  place. Native scoring sees changing shortlists, not the entire inventory.
+  The generic acquisition hook receives the same identity and policy values
+  as the factory. Its callback budget defaults to 2 seconds and is capped at
+  15 seconds via `native_spi.host_budget_ms`. Use asynchronous work: a
+  blocking Perl call cannot be interrupted by a Lyrion timer.
+
 #### Immutable resources and leases
 
 For a v3 snapshot or generation-guarded resource, the trusted native factory
@@ -185,7 +202,7 @@ metadata in legacy `resources` or provider options. The native provider must
 verify the declared generation and reject mismatches.
 
 A snapshot and its private artifacts must remain available until the native
-reader is confirmed reaped. The experimental Lab integration offers a trusted
+reader is confirmed reaped or explicitly proven never started. Both hosts offer a trusted
 `register_resource_lease_v1` callback for a provider-owned durable lease. See
 the [shared host lease contract](https://github.com/chrober/lms-bliss-guidance-host/blob/feature/guidance-spi-v3/README.md#immutable-resource-leases-v3-development)
 for the exact registration and release rules. Check that the host offers this
@@ -194,8 +211,7 @@ callback before relying on it; unsupported hosts must fail closed.
 An acquisition that creates its own artifact may return `artifact_lease_v1`
 with a durable guard and a release callback. Its native factory receives that
 lease as `provider_artifact_lease_v1` and registers it with the exact artifact
-and resource descriptors. Lab's development branch supports this handoff;
-other hosts must explicitly implement it before consuming these artifacts.
+and resource descriptors. Both host development branches support this handoff.
 Keep the artifact on disk after process exit until reader completion is
 confirmed. Neither the guard nor the callback is sent over the native SPI.
 
