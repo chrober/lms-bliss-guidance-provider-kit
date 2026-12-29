@@ -227,10 +227,12 @@ never started. An unconfirmed reader retains its lease and is not retried.
 Hosts are not required to support this local callback or retry hint; neither is
 part of the native JSONL protocol.
 
-This integration is still in development: not all hosts support these leases,
-and leases retained after an unconfirmed exit do not yet have automatic
-reconciliation. A timeout or lost response is not proof that the reader has
-exited.
+This integration is still in development: not all hosts support these leases.
+Hosts can reconcile retained leases when verifiable reader-completion evidence
+becomes available; a timeout or lost response is not such evidence. Providers
+supporting recovery must make cleanup safe to retry, including when a previous
+attempt already removed their own artifact. The shared host lease contract
+describes the required identity and ownership checks.
 
 For host-localized reporting, a provider may add `presentation` to its Lyrion
 descriptor. `channel_labels` maps declared native channel IDs to provider
